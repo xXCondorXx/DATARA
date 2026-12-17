@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATARA — Donde los datos se convierten en inteligencia</title>
+  <meta name="description" content="DATARA: Ingeniería de Datos, Ciencia de Datos e Inteligencia Artificial. Where Data Becomes Intelligence." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Tipografía corporativa: Inter + Manrope + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hero-mode-engineering is-loading">
+
+  <!-- =========================================================
+       1. PRELOADER (Isotipo D Geométrico DATARA)
+       ========================================================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dataraPreGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#20B9DC" />
+            <stop offset="52%" stop-color="#2878F0" />
+            <stop offset="100%" stop-color="#7559E8" />
+          </linearGradient>
+        </defs>
+        <path d="M26 18 L64 18 C88 18 102 36 102 60 C102 84 88 102 64 102 L26 102 Z" stroke="url(#dataraPreGrad)" stroke-width="2.5" fill="rgba(32,185,220,0.06)" />
+        <polygon points="36,30 88,60 36,90 48,60" fill="url(#dataraPreGrad)" opacity="0.9" />
+        <polygon points="36,30 62,45 48,60" fill="#20B9DC" opacity="0.85" />
+      </svg>
+      <p class="preloader-label">DATARA · DATA + ERA</p>
+    </div>
+  </div>
+
+  <!-- Cursor interactivo sutil en escritorio -->
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+    <span class="cursor-label"></span>
+  </div>
+
+  <!-- =========================================================
+       2. HEADER FIJO + LÍNEA DIVISORIA + BARRA DE PROGRESO
+       ========================================================= -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="DATARA Inicio">
+        <!-- Isotipo vectorial D basado en el Manual de Identidad DATARA -->
+        <svg class="datara-iso" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dataraLogoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#20B9DC" />
+              <stop offset="52%" stop-color="#2878F0" />
+              <stop offset="100%" stop-color="#7559E8" />
+            </linearGradient>
+          </defs>
+          <path d="M12 10 L32 10 C47 10 56 20 56 32 C56 44 47 54 32 54 L12 54 L22 32 Z" fill="url(#dataraLogoGrad)" />
+          <polygon points="12,10 38,24 22,32" fill="#20B9DC" opacity="0.92" />
+          <polygon points="22,32 54,32 32,54 12,54" fill="#7559E8" opacity="0.55" />
+          <polygon points="24,23 40,32 24,41" fill="#0B1627" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-wordmark">DATARA</span>
+          <span class="brand-sub">DATA + ERA</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#hero">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#ecosistema">Ecosistema</a>
+        <a href="#casos">Casos de éxito</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="header-contact-btn" type="button" class="button-primary btn-sm">Contacto</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menú completo" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="header-hairline">
+      <div id="scroll-progress" class="scroll-progress"></div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MEGA MENÚ A PANTALLA COMPLETA (Midnight Navy + Cyan/Violet)
+       ========================================================= -->
+  <nav id="mega-menu" class="mega-menu" aria-hidden="true">
+    <div class="mega-grid">
+      <div class="mega-col mega-nav-col">
+        <ul class="mega-links">
+          <li><a href="#hero" class="mega-link" data-close-menu>Inicio</a></li>
+          <li><a href="#nosotros" class="mega-link" data-close-menu>Nosotros</a></li>
+          <li><a href="#servicios" class="mega-link" data-close-menu>Servicios</a></li>
+          <li><a href="#soluciones" class="mega-link" data-close-menu>Soluciones Tecnológicas</a></li>
+          <li><a href="#ecosistema" class="mega-link" data-close-menu>Ecosistema Cloud</a></li>
+          <li><a href="#casos" class="mega-link" data-close-menu>Casos de Éxito</a></li>
+        </ul>
+      </div>
+
+      <div class="mega-col mega-cta-col">
+        <div class="mega-cta-stack">
+          <span class="eyebrow-text text-cyan">DONDE LOS DATOS SE CONVIERTEN EN INTELIGENCIA</span>
+          <button id="open-brief-from-menu" type="button" class="mega-cta-title">
+            INICIA TU<br/>PROYECTO
+          </button>
+          <p class="mega-cta-sub">
+            Ingeniería de datos, analítica avanzada, plataformas cloud e inteligencia artificial diseñadas para generar ventaja competitiva.
+          </p>
+          <button id="open-brief-pill" type="button" class="button-primary">
+            Solicitar arquitectura <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-bottom">
+      <div class="mega-socials">
+        <span>Ingeniería de Datos</span>
+        <span>·</span>
+        <span>Ciencia de Datos</span>
+        <span>·</span>
+        <span>Inteligencia Artificial</span>
+      </div>
+      <div class="mega-newsletter">
+        <button id="newsletter-trigger" type="button" class="button-secondary btn-sm">
+          Recibir radar tecnológico
+        </button>
+      </div>
+      <div class="mega-badges">
+        <span>Microsoft Fabric</span>
+        <span>·</span>
+        <span>Databricks</span>
+        <span>·</span>
+        <span>AWS</span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- =========================================================
+         4. INICIO / HERO INTERACTIVO (#0B1627 + Canvas 3D + Acento Cian)
+         ========================================================= -->
+    <section id="hero" class="hero-section">
+      <canvas id="hero-canvas" class="hero-canvas" aria-label="Visualización 3D interactiva de flujo de datos DATARA"></canvas>
+
+      <!-- Telemetría en vivo interactiva -->
+      <div id="hero-telemetry" class="hero-telemetry">
+        <span class="telemetry-dot"></span>
+        <span id="telemetry-text" class="mono-sm">DATARA ENGINEERING · LAKEHOUSE &amp; STREAMING ACTIVO</span>
+      </div>
+
+      <!-- Selectores de los 4 pilares de servicio -->
+      <div class="hero-controls" role="tablist" aria-label="Unidades de negocio DATARA">
+        <button type="button" class="slide-tab is-active" data-slide="0">
+          <span class="mono-xs">01</span>
+          <span class="tab-name">DATARA Engineering</span>
+        </button>
+        <button type="button" class="slide-tab" data-slide="1">
+          <span class="mono-xs">02</span>
+          <span class="tab-name">DATARA Analytics</span>
+        </button>
+        <button type="button" class="slide-tab" data-slide="2">
+          <span class="mono-xs">03</span>
+          <span class="tab-name">DATARA Intelligence</span>
+        </button>
+        <button type="button" class="slide-tab" data-slide="3">
+          <span class="mono-xs">04</span>
+          <span class="tab-name">DATARA Cloud</span>
+        </button>
+      </div>
+
+      <div class="hero-overlay">
+        <div class="hero-meta">
+          <span id="hero-discipline" class="eyebrow-text text-cyan">INGENIERÍA DE DATOS · CIENCIA DE DATOS · IA</span>
+          <span class="mono-xs hero-drag-hint">Mueve el cursor o haz clic en los nodos 3D</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title" aria-live="polite">
+          Donde los datos se convierten en inteligencia
+        </h1>
+
+        <p id="hero-desc" class="hero-desc">
+          No solamente procesamos datos. Diseñamos la ingeniería, la arquitectura y la inteligencia que permiten convertir la información en ventajas competitivas reales.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#servicios" class="button-primary">
+            <span>Conocer servicios</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <button id="hero-case-btn" type="button" class="button-secondary">
+            <span>Ver caso destacado</span>
+          </button>
+          <div class="hero-arrows">
+            <button id="hero-prev" type="button" class="icon-circle-btn" aria-label="Pilar anterior">&larr;</button>
+            <button id="hero-next" type="button" class="icon-circle-btn" aria-label="Siguiente pilar">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. NOSOTROS — MANIFIESTO CINÉTICO + PROPÓSITO, MISIÓN, VISIÓN Y VALORES
+         ========================================================= -->
+    <section id="nosotros" class="about-section section-light">
+      <div class="container">
+        <div class="about-top-grid">
+          <span class="eyebrow-text text-navy-accent">01 · SOBRE DATARA (DATA + ERA)</span>
+          <p class="about-slogan-tag">Donde los datos se convierten en inteligencia.</p>
+        </div>
+
+        <div id="kinetic-statement" class="kinetic-statement" aria-label="Declaración de posicionamiento DATARA">
+          <span class="k-word k-bold" data-scatter="-18,-22,-6">DATARA</span>
+          <span class="k-word" data-scatter="12,18,5">representa</span>
+          <span class="k-word" data-scatter="-8,26,-4">una</span>
+          <span class="k-word k-accent" data-scatter="22,-20,7">nueva</span>
+          <span class="k-word k-accent" data-scatter="-20,14,-8">era</span>
+          <span class="k-word" data-scatter="16,24,6">donde</span>
+          <span class="k-word" data-scatter="-14,-18,-5">los</span>
+          <span class="k-word k-bold" data-scatter="24,-12,8">datos</span>
+          <span class="k-word" data-scatter="-18,22,-6">dejan</span>
+          <span class="k-word" data-scatter="14,-24,4">de</span>
+          <span class="k-word" data-scatter="-12,20,-5">ser</span>
+          <span class="k-word" data-scatter="18,16,7">solo</span>
+          <span class="k-word" data-scatter="-24,-14,-9">información</span>
+          <span class="k-word" data-scatter="16,-20,5">y</span>
+          <span class="k-word" data-scatter="-10,24,-3">se</span>
+          <span class="k-word" data-scatter="20,18,6">convierten</span>
+          <span class="k-word" data-scatter="-16,-18,-5">en</span>
+          <span class="k-word k-bold" data-scatter="14,22,5">inteligencia,</span>
+          <span class="k-word k-bold" data-scatter="-20,12,-7">innovación</span>
+          <span class="k-word" data-scatter="16,-16,6">y</span>
+          <span class="k-word k-accent" data-scatter="-12,20,-4">evolución</span>
+          <span class="k-word k-accent" data-scatter="10,14,3">empresarial.</span>
+        </div>
+
+        <div class="kinetic-converged">
+          <p class="converged-line">Ingeniería de datos · Analítica avanzada · Inteligencia artificial</p>
+        </div>
+
+        <!-- Propósito, Misión, Visión -->
+        <div class="identity-trio">
+          <article class="card identity-card">
+            <span class="mono-xs text-violet-accent">PROPÓSITO</span>
+            <h3>Potencial convertido en capacidad</h3>
+            <p>Transformar el potencial de los datos en inteligencia y capacidades tecnológicas que impulsen la evolución de las organizaciones.</p>
+          </article>
+          <article class="card identity-card">
+            <span class="mono-xs text-cyan-dark">MISIÓN</span>
+            <h3>Ecosistemas escalables</h3>
+            <p>Diseñar y desarrollar soluciones innovadoras de ingeniería de datos, ciencia de datos e inteligencia artificial que fortalezcan la toma de decisiones.</p>
+          </article>
+          <article class="card identity-card">
+            <span class="mono-xs text-violet-accent">VISIÓN</span>
+            <h3>Referencia tecnológica</h3>
+            <p>Consolidarnos como una compañía tecnológica de referencia en ingeniería de datos e IA, reconocida por su excelencia técnica y contribución digital.</p>
+          </article>
+        </div>
+
+        <!-- 6 Valores Corporativos -->
+        <div class="values-block">
+          <div class="section-head-row">
+            <span class="eyebrow-text text-navy-accent">NUESTROS VALORES</span>
+            <span class="mono-xs text-muted-light">CONEXIÓN · INTELIGENCIA · EVOLUCIÓN</span>
+          </div>
+          <div id="values-grid" class="values-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SERVICIOS — ARQUITECTURA DE 4 UNIDADES (#F5F8FC)
+         ========================================================= -->
+    <section id="servicios" class="services-section section-surface">
+      <div class="container">
+        <div class="services-hero">
+          <span class="eyebrow-text text-cyan-dark">02 · ARQUITECTURA DE SERVICIOS</span>
+          <h2 class="section-title-lg">Cuatro unidades especializadas para todo el ciclo del dato</h2>
+          <p class="services-lead">
+            Conectamos ingeniería, ciencia y tecnología para construir plataformas escalables, desacopladas y listas para la era de la inteligencia artificial.
+          </p>
+        </div>
+
+        <div id="services-pillars" class="services-pillars">
+          <!-- Renderizado dinámicamente desde js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SOLUCIONES TECNOLÓGICAS — LABORATORIO INTERACTIVO (#0B1627)
+         ========================================================= -->
+    <section id="soluciones" class="sandbox-section section-dark">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow-text text-cyan">03 · SOLUCIONES TECNOLÓGICAS EN VIVO</span>
+            <h2 class="section-title-md">Simulador de Arquitecturas de Datos e IA</h2>
+          </div>
+          <span class="mono-xs text-muted-dark">INTERACTÚA CON CADA FLUJO EN TIEMPO REAL</span>
+        </div>
+
+        <div class="sandbox-frame" id="sandbox-frame">
+          <canvas id="sim-canvas" class="sim-canvas"></canvas>
+
+          <div id="sim-poster" class="sim-poster">
+            <div class="sim-poster-bg"></div>
+            <button id="sim-launch-btn" type="button" class="stamp-btn stamp-datara" aria-label="Iniciar simulación de soluciones DATARA">
+              <svg class="stamp-ring" viewBox="0 0 160 160">
+                <defs>
+                  <path id="stampPathPlay" d="M 80, 80 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0" />
+                </defs>
+                <text class="stamp-text">
+                  <textPath href="#stampPathPlay" startOffset="0%">
+                    SIMULAR FLUJO EN VIVO • DATARA LAB •
+                  </textPath>
+                </text>
+              </svg>
+              <span class="stamp-center-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7,5 20,12 7,19" />
+                </svg>
+              </span>
+            </button>
+            <p class="sim-poster-caption">EXPLORA ENGINEERING, ANALYTICS, INTELLIGENCE Y CLOUD</p>
+          </div>
+
+          <div id="sim-hud" class="sim-hud" hidden>
+            <div class="sim-hud-top">
+              <div class="sim-modes" role="group" aria-label="Unidad DATARA a simular">
+                <button type="button" class="sim-mode-btn is-active" data-sim-mode="engineering">DATARA Engineering</button>
+                <button type="button" class="sim-mode-btn" data-sim-mode="analytics">DATARA Analytics</button>
+                <button type="button" class="sim-mode-btn" data-sim-mode="intelligence">DATARA Intelligence</button>
+                <button type="button" class="sim-mode-btn" data-sim-mode="cloud">DATARA Cloud</button>
+              </div>
+              <div class="sim-actions">
+                <button id="sim-spike-btn" type="button" class="button-primary btn-sm">Inyectar Carga 5x</button>
+                <button id="sim-close-btn" type="button" class="button-secondary btn-sm">Pausar</button>
+              </div>
+            </div>
+
+            <div class="sim-hud-bottom">
+              <div class="sim-kpi">
+                <span class="mono-xs">RENDIMIENTO</span>
+                <strong id="sim-throughput" class="mono-lg">54,800 ev/s</strong>
+              </div>
+              <div class="sim-kpi">
+                <span class="mono-xs">LATENCIA P99</span>
+                <strong id="sim-latency" class="mono-lg">16 ms</strong>
+              </div>
+              <div class="sim-kpi">
+                <span class="mono-xs">PRECISIÓN / CALIDAD</span>
+                <strong id="sim-quality" class="mono-lg">99.9%</strong>
+              </div>
+              <div class="sim-kpi">
+                <span class="mono-xs">ESTADO DEL ECOSISTEMA</span>
+                <strong id="sim-status" class="mono-lg text-cyan">ÓPTIMO</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. ECOSISTEMA TECNOLÓGICO & NÚCLEO 3D INTERACTIVO (#101D32)
+         ========================================================= -->
+    <section id="ecosistema" class="core-section section-navy">
+      <div class="radial-grid-bg" aria-hidden="true"></div>
+
+      <div class="container core-top-info">
+        <span class="eyebrow-text text-cyan">04 · ECOSISTEMA TECNOLÓGICO AGNÓSTICO</span>
+        <h2 class="section-title-md">Plataformas Cloud &amp; Núcleo 3D de Conexión</h2>
+        <p class="core-subtitle">
+          Mantenemos una estrategia independiente de proveedores para diseñar la arquitectura óptima sobre Microsoft Fabric, Databricks y Amazon Web Services.
+        </p>
+
+        <!-- 3 Plataformas Clave del Manual -->
+        <div id="platforms-grid" class="platforms-grid"></div>
+      </div>
+
+      <!-- Escenario 3D Wireframe Interactivo -->
+      <div class="core-stage">
+        <span class="mono-xs text-muted-dark">ARRASTRA EL NÚCLEO PARA ROTAR · CONEXIÓN · INTELIGENCIA · EVOLUCIÓN</span>
+        <canvas id="core-canvas" class="core-canvas" aria-label="Núcleo 3D interactivo de arquitectura DATARA"></canvas>
+
+        <button id="customize-core-btn" type="button" class="stamp-btn stamp-white" aria-expanded="false" aria-label="Personalizar el núcleo 3D de DATARA">
+          <svg class="stamp-ring" viewBox="0 0 170 170">
+            <defs>
+              <path id="stampPathCore" d="M 85, 85 m -64, 0 a 64,64 0 1,1 128,0 a 64,64 0 1,1 -128,0" />
+            </defs>
+            <text class="stamp-text stamp-text-dark">
+              <textPath href="#stampPathCore" startOffset="0%">
+                PERSONALIZAR EL NÚCLEO • NÚCLEO 3D •
+              </textPath>
+            </text>
+          </svg>
+          <span class="stamp-center-icon stamp-icon-dark">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+              <path d="M16 14 L34 14 C46 14 52 22 52 32 C52 42 46 50 34 50 L16 50 Z" stroke="#101D32" stroke-width="3.5" />
+              <polygon points="22,22 40,32 22,42" fill="#20B9DC" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Panel de personalización del núcleo -->
+      <div id="core-customizer" class="core-customizer" hidden>
+        <div class="customizer-grid">
+          <div class="customizer-group">
+            <label class="mono-xs">TOPOLOGÍA DEL ECOSISTEMA</label>
+            <div class="chip-row">
+              <button type="button" class="chip-btn is-active" data-topology="neural">Malla IA</button>
+              <button type="button" class="chip-btn" data-topology="star">Lakehouse Estrella</button>
+              <button type="button" class="chip-btn" data-topology="graph">Grafo Semántico</button>
+              <button type="button" class="chip-btn" data-topology="dag">Pipeline Cloud</button>
+            </div>
+          </div>
+
+          <div class="customizer-group">
+            <label class="mono-xs" for="core-density">NODOS CONECTADOS (<span id="density-val">42</span>)</label>
+            <input id="core-density" type="range" min="16" max="84" value="42" />
+          </div>
+
+          <div class="customizer-group">
+            <label class="mono-xs" for="core-speed">VELOCIDAD DE FLUJO (<span id="speed-val">1.0x</span>)</label>
+            <input id="core-speed" type="range" min="0.2" max="3.0" step="0.2" value="1.0" />
+          </div>
+
+          <div class="customizer-group">
+            <label class="mono-xs">ACENTO DE MARCA</label>
+            <div class="color-swatches">
+              <button type="button" class="swatch-btn is-active" data-color="#20B9DC" style="background:#20B9DC" aria-label="Cian Eléctrico"></button>
+              <button type="button" class="swatch-btn" data-color="#7559E8" style="background:#7559E8" aria-label="Violeta Inteligencia"></button>
+              <button type="button" class="swatch-btn" data-color="#2878F0" style="background:#2878F0" aria-label="Azul Primario"></button>
+              <button type="button" class="swatch-btn" data-color="#F1F4F8" style="background:#F1F4F8" aria-label="Blanco Nube"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Principios Tecnológicos -->
+      <div class="container principles-wrap">
+        <div class="section-head-row">
+          <span class="eyebrow-text text-cyan">PRINCIPIOS TECNOLÓGICOS</span>
+          <span class="mono-xs text-muted-dark">CLOUD-NATIVE · GOBERNANZA · INTEROPERABILIDAD</span>
+        </div>
+        <div id="principles-list" class="principles-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. CASOS DE ÉXITO (#casos) + RADAR TÉCNICO
+         ========================================================= -->
+    <section id="casos" class="work-section section-light">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <span class="eyebrow-text text-navy-accent">05 · CASOS DE ÉXITO</span>
+            <h2 class="section-title-lg">Resultados medibles en negocio</h2>
+          </div>
+
+          <div id="work-filters" class="work-filters" role="tablist" aria-label="Filtrar casos por unidad DATARA"></div>
+        </div>
+
+        <div id="work-grid" class="work-grid"></div>
+
+        <!-- Insights & Arquitectura -->
+        <div class="insights-block">
+          <div class="section-head-row">
+            <h3 class="section-title-sm">Publicaciones &amp; Guías de Arquitectura</h3>
+            <span class="mono-xs text-muted-light">INGENIERÍA · ANALÍTICA · IA</span>
+          </div>
+          <div id="journal-list" class="journal-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       10. CONTACTO Y FOOTER (#101D32 Midnight Navy)
+       ========================================================= -->
+  <footer id="contacto" class="site-footer section-navy">
+    <div class="container footer-cta-banner">
+      <div>
+        <span class="eyebrow-text text-cyan">06 · CONTACTO</span>
+        <h2 class="section-title-lg">Transforma tus datos en ventaja competitiva</h2>
+        <p class="footer-lead">
+          Diseñamos arquitecturas de datos, desarrollamos soluciones inteligentes y construimos plataformas tecnológicas adaptadas a tu organización.
+        </p>
+      </div>
+      <button id="footer-brief-btn" type="button" class="button-primary">
+        Iniciar diagnóstico de arquitectura &rarr;
+      </button>
+    </div>
+
+    <div class="header-hairline"></div>
+
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <div class="brand-mark">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <path d="M12 10 L32 10 C47 10 56 20 56 32 C56 44 47 54 32 54 L12 54 L22 32 Z" fill="url(#dataraLogoGrad)" />
+            <polygon points="24,23 40,32 24,41" fill="#101D32" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-wordmark">DATARA</span>
+            <span class="brand-sub">Donde los datos se convierten en inteligencia.</span>
+          </div>
+        </div>
+        <p class="footer-address">
+          Ingeniería de Datos · Ciencia de Datos · Inteligencia Artificial<br/>
+          Arquitecturas sobre Microsoft Fabric, Databricks y AWS.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <span class="eyebrow-text text-cyan">NAVEGACIÓN</span>
+        <ul class="footer-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#soluciones">Soluciones Tecnológicas</a></li>
+          <li><a href="#ecosistema">Ecosistema Tecnológico</a></li>
+          <li><a href="#casos">Casos de Éxito</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="eyebrow-text text-cyan">MÓDULOS INTERACTIVOS</span>
+        <p class="footer-egg-note">Herramientas rápidas para evaluar tu plataforma:</p>
+        <div class="easter-eggs">
+          <button type="button" class="egg-btn" data-egg="quiz">
+            <span>Test de Madurez</span>
+          </button>
+          <button type="button" class="egg-btn" data-egg="anomaly">
+            <span>Detector de Calidad</span>
+          </button>
+          <a href="#ecosistema" class="egg-btn">
+            <span>Núcleo 3D</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span class="mono-xs">&copy; 2026 DATARA · DATA + ERA. TODOS LOS DERECHOS RESERVADOS.</span>
+      <div class="footer-legal">
+        <a href="#contacto" id="legal-privacy">Gobierno y Seguridad del Dato</a>
+        <a href="#contacto" id="legal-ai">Principios de IA Responsable</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante circular Volver Arriba -->
+  <button id="back-to-top" class="stamp-btn stamp-floating" type="button" aria-label="Volver arriba" hidden>
+    <svg class="stamp-ring" viewBox="0 0 140 140">
+      <defs>
+        <path id="stampPathTop" d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" />
+      </defs>
+      <text class="stamp-text">
+        <textPath href="#stampPathTop" startOffset="0%">
+          VOLVER ARRIBA • DATARA •
+        </textPath>
+      </text>
+    </svg>
+    <span class="stamp-center-icon">&uarr;</span>
+  </button>
+
+  <!-- Modal Caso de Éxito (Odómetros KPI + Narrativa) -->
+  <div id="case-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="modal-sheet modal-dark">
+      <button id="case-modal-close" class="modal-close" type="button" aria-label="Cerrar caso">&times;</button>
+      <div id="case-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Diagnóstico / Contacto DATARA -->
+  <div id="brief-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-sheet modal-light">
+      <button id="brief-modal-close" class="modal-close modal-close-dark" type="button" aria-label="Cerrar formulario">&times;</button>
+
+      <span class="eyebrow-text text-violet-accent">CONTACTO · DATARA</span>
+      <h2 id="brief-modal-title" class="section-title-md">Diseñemos tu ecosistema de datos e IA</h2>
+      <p class="brief-sub">Selecciona tus unidades de interés y plataforma objetivo para generar una propuesta de arquitectura inicial.</p>
+
+      <form id="brief-form" class="brief-form">
+        <div class="brief-field">
+          <label class="mono-xs">1. UNIDADES DE SERVICIO</label>
+          <div class="chip-row" id="brief-disciplines">
+            <button type="button" class="chip-btn is-active" data-val="DATARA Engineering">DATARA Engineering</button>
+            <button type="button" class="chip-btn" data-val="DATARA Analytics">DATARA Analytics</button>
+            <button type="button" class="chip-btn" data-val="DATARA Intelligence">DATARA Intelligence</button>
+            <button type="button" class="chip-btn" data-val="DATARA Cloud">DATARA Cloud</button>
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label class="mono-xs">2. ECOSISTEMA CLOUD OBJETIVO</label>
+          <div class="chip-row" id="brief-platform">
+            <button type="button" class="chip-btn is-active" data-val="Microsoft Fabric">Microsoft Fabric</button>
+            <button type="button" class="chip-btn" data-val="Databricks">Databricks</button>
+            <button type="button" class="chip-btn" data-val="AWS">Amazon Web Services (AWS)</button>
+            <button type="button" class="chip-btn" data-val="Híbrido / Agnóstico">Agnóstico / Multi-Cloud</button>
+          </div>
+        </div>
+
+        <div class="brief-row-2">
+          <div class="brief-field">
+            <label class="mono-xs" for="brief-name">NOMBRE Y EMPRESA</label>
+            <input id="brief-name" type="text" required placeholder="Ej. Laura Gómez — Grupo Industrial" />
+          </div>
+          <div class="brief-field">
+            <label class="mono-xs" for="brief-email">CORREO CORPORATIVO</label>
+            <input id="brief-email" type="email" required placeholder="laura@empresa.com" />
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label class="mono-xs" for="brief-goal">RETO DE NEGOCIO</label>
+          <textarea id="brief-goal" rows="3" placeholder="Cuéntanos sobre tus fuentes de datos, metas analíticas o casos de uso de IA..."></textarea>
+        </div>
+
+        <div class="brief-actions">
+          <button type="submit" class="button-primary">Generar ruta de arquitectura &rarr;</button>
+        </div>
+      </form>
+
+      <div id="brief-result" class="brief-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Modal Lector Técnico / Módulos Interactivos -->
+  <div id="utility-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-dark modal-compact">
+      <button id="utility-modal-close" class="modal-close" type="button" aria-label="Cerrar ventana">&times;</button>
+      <div id="utility-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
